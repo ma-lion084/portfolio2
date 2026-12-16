@@ -1,0 +1,14 @@
+{
+  "name": "ma-lion-portfolio",
+  "private": true,
+  "version": "2026.12.15",
+  "scripts": {
+    "build": "esbuild src/flight.js --bundle --minify --format=iife --target=es2020 --outfile=vendor/flight.min.js"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

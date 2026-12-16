@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1260d3">
+  <title>まーらいおん | MA-LION Portfolio</title>
+  <meta name="description" content="まーらいおんの制作ポートフォリオ。OBS配信用Macアプリ「吹き出しちゃう？」とScoreDesk、Webサイト、ゲーム実況動画を紹介します。">
+  <link rel="icon" type="image/svg+xml" href="assets/lion.svg">
+  <link rel="preload" href="assets/fonts/bowlby.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/sky.png" as="image">
+  <link rel="stylesheet" href="style.css?v=20261215-releases8">
+  <script>
+    try {
+      if (localStorage.getItem('flight-theme') === 'night') document.documentElement.dataset.theme = 'night'
+    } catch {}
+  </script>
+  <script defer src="script.js?v=20261215-horizon6"></script>
+  <script defer src="vendor/flight.min.js?v=20261215-horizon6"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol viewBox="0 0 64 64" id="lion"><path fill="currentColor" fill-rule="evenodd" d="M32 2C37-1 44 2 46 7C52 6 59 12 58 19C65 23 65 31 61 36C64 43 60 49 54 51C53 58 46 61 40 59Q32 66 24 59C17 61 10 58 10 51C3 49 0 43 3 36C-1 31-1 23 6 19C5 12 12 6 18 7Q22-1 32 2ZM15 27C10 21 17 15 22 21Q32 16 42 21C47 15 54 21 49 27C59 44 45 53 32 53S5 44 15 27Z"/><path d="M20 29l6 3m18-3-6 3M25 41q4 6 7 0 3 6 7 0M30 38h4l-2 2Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="23.5" cy="35" rx="2.1" ry="3" fill="currentColor"/><ellipse cx="40.5" cy="35" rx="2.1" ry="3" fill="currentColor"/></symbol>
+    <symbol viewBox="0 0 24 24" id="moon"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/><path fill="currentColor" stroke="none" d="M17 1q.6 3.7 4.5 4.5Q17.6 6 17 10 16.5 6 12.5 5.5 16.5 5 17 1Z"/></symbol>
+    <symbol viewBox="0 0 24 24" id="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol viewBox="0 0 24 24" id="mail"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M3 7l7.3 5.2q1.7 1.2 3.4 0L21 7"/></symbol>
+    <symbol viewBox="0 0 24 24" id="grid" stroke="none" fill="currentColor"><rect x="2" y="2" width="8.6" height="8.6" rx="2.4"/><rect x="13.4" y="2" width="8.6" height="8.6" rx="2.4"/><rect x="2" y="13.4" width="8.6" height="8.6" rx="2.4"/><rect x="13.4" y="13.4" width="8.6" height="8.6" rx="2.4"/></symbol>
+    <symbol viewBox="0 0 24 24" id="pause" stroke-width="4"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol viewBox="0 0 24 24" id="play"><path stroke-linejoin="round" fill="currentColor" d="M6.5 4v16l13-8Z"/></symbol>
+    <symbol viewBox="0 0 24 24" id="x" fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M2 2h6.7l5.1 7L20 2h2.3l-7.4 8.5L23 22h-6.7l-5.6-7.9L3.8 22H1.4l8.2-9.4ZM5.3 3.6 17.1 20.4h2.6L7.9 3.6Z"/></symbol>
+    <symbol viewBox="0 0 24 24" id="youtube" fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M23.5 6a3.3 3.3 0 0 0-2.4-2.4C19 3 12 3 12 3S5 3 2.9 3.6A3.3 3.3 0 0 0 .5 6 40 40 0 0 0 0 12c0 2 .2 4 .5 6a3.3 3.3 0 0 0 2.4 2.4C5 21 12 21 12 21s7 0 9.1-.6a3.3 3.3 0 0 0 2.4-2.4 40 40 0 0 0 .5-6c0-2-.2-4-.5-6Zm-13.9 9.8V8.2l6.6 3.8Z"/></symbol>
+    <symbol viewBox="0 0 24 24" id="spark" fill="currentColor" stroke="none"><path d="M12 0C13.7 8.6 15.4 10.3 24 12 15.4 13.7 13.7 15.4 12 24 10.3 15.4 8.6 13.7 0 12 8.6 10.3 10.3 8.6 12 0Z"/></symbol>
+    <symbol viewBox="0 0 24 24" id="close"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol viewBox="0 0 24 24" id="expand"><path d="M4 12h16m-8-8v16"/></symbol>
+    <symbol viewBox="0 0 24 24" id="external"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol viewBox="0 0 24 24" id="link"><path d="M10 13.8a4.7 4.7 0 0 0 6.7 0l3.5-3.5a4.7 4.7 0 0 0-6.7-6.7l-2 2m2.5 4.6a4.7 4.7 0 0 0-6.7 0l-3.5 3.5a4.7 4.7 0 0 0 6.7 6.7l2-2"/></symbol>
+    <symbol viewBox="0 0 24 24" id="code"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
+    <symbol viewBox="0 0 24 24" id="movie"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></symbol>
+    <symbol viewBox="0 0 24 24" id="screen"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8m-4-3v3M2 8h20"/></symbol>
+    <symbol viewBox="0 0 24 24" id="wings"><path d="M2 5h20M6 12h16M11 19h11" stroke-width="3"/></symbol>
+  </svg>
+  <a href="#main" class="skip">本文へスキップ</a>
+  <header class="masthead">
+    <div class="wide nav-inner">
+      <a class="brand" href="#top"><svg aria-hidden="true" class="icon "><use href="#lion"/></svg><span>まーらいおん</span></a>
+      <nav id="navigation" aria-label="メイン">
+        <a href="#works">Works</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#roadmap">Journey</a>
+        <a class="contact-pill" href="#contact"><svg aria-hidden="true" class="icon "><use href="#mail"/></svg>Contact</a>
+      </nav>
+      <button class="theme circle" type="button" aria-label="夜空に切り替える" title="夜空に切り替える"><svg aria-hidden="true" class="icon day-only"><use href="#moon"/></svg><svg aria-hidden="true" class="icon night-only"><use href="#sun"/></svg></button>
+      <button class="menu circle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="メニューを開く"><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section id="top" class="hero" aria-labelledby="name">
+      <div class="sky" aria-hidden="true"></div>
+      <canvas class="airspace" aria-hidden="true"></canvas>
+      <div class="hero-body wide">
+        <div class="hero-copy">
+          <div class="wordmark">
+            <p lang="en" class="eyebrow"><svg aria-hidden="true" class="icon "><use href="#wings"/></svg>Creative Portfolio<svg aria-hidden="true" class="icon "><use href="#wings"/></svg></p>
+            <h1 id="name" lang="en">MA-LION</h1>
+            <svg class="swoosh" viewBox="0 0 558 40" aria-hidden="true" preserveAspectRatio="none">
+              <path fill="#ffcf28" d="M2 28Q199-12 456 7l-23-1q107 6 124 15Q353 7 196 25l54-3Q114 32 15 40l9-4Q0 39 2 28Z"/>
+            </svg>
+          </div>
+          <p class="role" lang="en">Web &amp; App Developer <b>/</b> Video Creator</p>
+          <p class="pitch">「こんなの欲しい」を、かたちに。</p>
+          <a href="#works" class="cta"><svg aria-hidden="true" class="icon "><use href="#grid"/></svg>作品を見る</a>
+        </div>
+        <div class="flight">
+          <button type="button" id="pilot" title="クリックで一回転" aria-label="まーらいおんの飛行機を一回転させる">
+            <img src="assets/airframe.png" width="1536" height="1024" fetchpriority="high" alt="ゴーグルと赤いマフラーをつけたまーらいおんが黄色の飛行機で青空を飛ぶ" draggable="false">
+            <canvas class="flight-parts" aria-hidden="true"></canvas>
+          </button>
+        </div>
+      </div>
+      <div class="sky-foot wide">
+        <div class="social"><a href="https://www.youtube.com/channel/UCCS2DU565PEn5qqWYDY7l5w" target="_blank" rel="noopener noreferrer" aria-label="YouTube（新しいタブ）"><svg aria-hidden="true" class="icon social-youtube"><use href="#youtube"/></svg></a><a href="https://x.com/lion1895_ma" target="_blank" rel="noopener noreferrer" aria-label="X（新しいタブ）"><svg aria-hidden="true" class="icon social-x"><use href="#x"/></svg></a></div>
+        <a href="#works" class="scroll"><span aria-hidden="true"></span>Scroll</a>
+        <button type="button" class="motion circle" aria-label="アニメーションを停止" title="アニメーションを停止"><svg aria-hidden="true" class="icon pause-icon"><use href="#pause"/></svg><svg aria-hidden="true" class="icon play-icon"><use href="#play"/></svg></button>
+      </div>
+    </section>
+
+    <section id="works" class="wrap section">
+      <div class="work-top">
+        <div class="heading"><h2 lang="en">Works<svg aria-hidden="true" class="icon "><use href="#spark"/></svg></h2><span>制作実績</span></div>
+        <div class="filters" role="group" aria-label="作品を絞り込む">
+          <button data-filter="all" aria-pressed="true">すべて</button>
+          <button data-filter="app" aria-pressed="false">アプリ</button>
+          <button data-filter="web" aria-pressed="false">Web</button>
+          <button data-filter="video" aria-pressed="false">動画</button>
+        </div>
+        <span class="sr-only" id="results" role="status"></span>
+      </div>
+      <div class="gallery">
+        <article data-category="app">
+          <a class="cover bubble" href="https://fukidashichau.ma-sugasuga20.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="「吹き出しちゃう？」の紹介ページを見る（新しいタブ）">
+            <span class="screen"><img loading="lazy" src="images/work-fukidashichau-20261127.jpg" width="1265" height="712" alt="夕景の配信画面でまーらいおんの言葉を吹き出しにしたプレビュー"></span>
+          </a>
+          <div class="meta">Mac App <i></i> OBS <span class="status">公開中</span><time datetime="2026-12-15">2026.12.15 更新</time></div>
+          <h3>吹き出しちゃう？</h3>
+          <p>自分の返事とYouTubeのコメントを、吹き出しと音で配信画面に。音声入力版を公開し、現在はv2.20.22で起動時のOBS再接続を検証しています。</p>
+          <div class="actions">
+            <a href="https://fukidashichau.ma-sugasuga20.chatgpt.site/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon "><use href="#link"/></svg>紹介ページを見る</a>
+            <button data-detail="bubble"><svg aria-hidden="true" class="icon "><use href="#expand"/></svg>公開版・動画・新機能</button>
+          </div>
+        </article>
+
+        <article data-category="app">
+          <button class="cover score" data-detail="score" aria-label="ScoreDeskの機能を見る">
+            <span class="score-art"><b>ScoreDesk</b><span class="board"><img loading="lazy" src="images/scoredesk.png" alt="ScoreDeskで、すみれが2勝、さくらが1勝のガチエリアのスコアを表示"></span></span>
+          </button>
+          <div class="meta">Mac App <i></i> OBS <span class="status dev">開発中</span><time datetime="2026-12-15">2026.12.15 更新</time></div>
+          <h3>ScoreDesk</h3>
+          <p>勝ったチームを選ぶだけで、試合ごとの勝敗をMacに記録。v3.3.1では透過PNGを使い、ブラウザを開かずにOBSの得点表示を更新できます。</p>
+          <div class="actions"><button data-detail="score"><svg aria-hidden="true" class="icon "><use href="#expand"/></svg>機能と更新内容</button></div>
+        </article>
+
+        <article data-category="web app">
+          <button class="cover story" data-detail="story" aria-label="認知行動療法シミュレーションの制作内容を見る">
+            <span class="screen"><img loading="lazy" src="images/story.png" width="1440" height="1000" alt="少女とユニコーンの絵を使ったシミュレーションの開始画面"></span>
+          </button>
+          <div class="meta">Web App <i></i> React <span class="status dev">試作</span></div>
+          <h3>認知行動療法シミュレーション</h3>
+          <p>物語の主人公と一緒に、出来事の捉え方を考えるWebアプリ。短いお試しと、30日間の物語を選べるようにしました。</p>
+          <div class="actions"><button data-detail="story"><svg aria-hidden="true" class="icon "><use href="#expand"/></svg>試作画面を見る</button></div>
+        </article>
+
+        <article data-category="web">
+          <button type="button" class="cover clinic" data-detail="clinic" aria-label="整骨院ホームページのサンプル画面を拡大">
+            <span class="screen"><img loading="lazy" src="images/work-seikotsuin.jpg" width="2222" height="1706" alt="整骨院のサンプルサイトのトップ画面"></span>
+          </button>
+          <div class="meta">Website <i></i> HTML / CSS / JS <span class="status">サンプル</span></div>
+          <h3>整骨院ホームページ</h3>
+          <p>初めての来院を考える人が、施術内容を調べてそのまま電話できるように。スマホでの読みやすさを考えて制作したサンプルサイトです。</p>
+          <div class="actions"><button type="button" data-detail="clinic"><svg aria-hidden="true" class="icon"><use href="#expand"/></svg>サンプル画面を見る</button></div>
+        </article>
+
+        <article data-category="video">
+          <a class="cover videos" href="https://www.youtube.com/channel/UCCS2DU565PEn5qqWYDY7l5w" target="_blank" rel="noopener noreferrer" aria-label="まーらいおんのYouTubeチャンネルを見る（新しいタブ）">
+            <span class="video-art"><span><svg aria-hidden="true" class="icon "><use href="#youtube"/></svg>YouTube</span><img loading="lazy" src="assets/lion.webp" alt="手を振るまーらいおん" width="640" height="640"></span>
+          </a>
+          <div class="meta">Video <i></i> YouTube</div>
+          <h3>ゲーム実況・ライブ配信</h3>
+          <p>企画からOBSでの収録と生配信、Premiere Proでの編集、サムネイル制作まで。自分で配信して気づいた不便を、アプリづくりに活かしています。</p>
+          <div class="actions"><a href="https://www.youtube.com/channel/UCCS2DU565PEn5qqWYDY7l5w" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon "><use href="#youtube"/></svg>チャンネルを見る</a></div>
+        </article>
+      </div>
+    </section>
+    <div class="blue-tint">
+      <section id="about" class="wrap section">
+        <div class="about-inner">
+          <div class="portrait">
+            <div class="portrait-sky"><img loading="lazy" width="640" height="640" src="assets/lion.webp" alt="まーらいおん"></div>
+            <span lang="en">Hello!</span>
+          </div>
+          <div>
+            <div class="heading"><h2 lang="en">About<svg aria-hidden="true" class="icon "><use href="#spark"/></svg></h2><span>プロフィール</span></div>
+            <h3>まーらいおん</h3>
+            <p>ゲーム配信をしながら、アプリをつくっています。<br>認知行動療法（CBT）や事業開発アプリに携わり、さらなる社会貢献できるアプリを制作中。</p>
+            <p>医薬品関連の営業を12年。相手がどこで困っているのか、じっくり話を聞いてきました。今も使う人の話を聞きながら、画面の言葉やボタンの位置を少しずつ見直しています。</p>
+          </div>
+        </div>
+        <div id="experience">
+          <h3>これまでの経験</h3>
+          <dl>
+            <div><dt>営業・チーム運営</dt><dd>医薬品関連企業で営業として12年勤務。入社2年目に優秀セールスマン表彰。</dd></div>
+            <div><dt>接客・サービス</dt><dd>レジャー施設と飲食の現場で3年、ホテルで2年。お客様の様子を見て、その場で対応を考えてきました。</dd></div>
+            <div><dt>スポーツ</dt><dd>バスケットボールを10年、バレー2年。スポーツ好き🦁</dd></div>
+          </dl>
+        </div>
+      </section>
+      <section id="skills" class="wrap section">
+        <div class="heading"><h2 lang="en">Skills<svg aria-hidden="true" class="icon "><use href="#spark"/></svg></h2><span>制作スキル</span></div>
+        <dl>
+          <div><dt><svg aria-hidden="true" class="icon "><use href="#screen"/></svg>Web制作</dt><dd>HTML / CSS / JavaScript / Three.js<br>Cloudflare / VS Code</dd></div>
+          <div><dt><svg aria-hidden="true" class="icon "><use href="#code"/></svg>アプリ開発</dt><dd>React / Node.js / Go<br>macOSアプリ・OBS連携</dd></div>
+          <div><dt><svg aria-hidden="true" class="icon "><use href="#movie"/></svg>映像・配信</dt><dd>OBS Studio / Adobe Premiere Pro<br>YouTubeの企画・編集・運営</dd></div>
+        </dl>
+      </section>
+    </div>
+    <section id="roadmap" class="wrap section">
+      <div class="log-title">
+        <div class="heading"><h2 lang="en">Journey<svg aria-hidden="true" class="icon "><use href="#spark"/></svg></h2><span>制作の歩み</span></div>
+        <p>最終更新 <time datetime="2026-12-15">2026.12.15</time></p>
+      </div>
+      <ol class="timeline">
+        <li><time datetime="2026-12-15">2026.12.15</time><h3>配信準備の手間を減らす</h3>
+          <p>「吹き出しちゃう？」は前回のOBSへの再接続と、閉じた操作画面をアイコンから開き直す動きを検証中。ScoreDeskでは配信に得点を重ねる手順を見直しました。</p></li>
+        <li><time datetime="2026-12-10">2026.12.10</time><h3>営業の経験をWebアプリに</h3>
+          <p>事業の仮説と検証結果を残すBusinessCreationKitに続き、自治体の公開資料から地域の課題を調べ、提案につなげる「社会課題解決ナビ」を試作しました。</p></li>
+        <li><time datetime="2026-12-08">2026.12.08</time><h3>音声入力版 v2.20.19を公開</h3>
+          <p>最初の設定と、配信ごとに使う「今日の準備」を分けました。接続が切れたときも、書きかけのひと言を残して復旧できます。</p></li>
+        <li><time datetime="2026-11">2026.11</time><h3>配信のひと言を、録画にも</h3>
+          <p>自分の返事と視聴者のコメントを別々に表示。録画に吹き出しを付ける編集機能や、Macの中で日本語を認識する音声入力にも取り組みました。</p></li>
+        <li><time datetime="2026-05-17">2026.05.17</time><h3>Web制作の学習をスタート</h3>
+          <p>HTML、CSS、JavaScriptを学び、整骨院のサンプルサイトを制作。Cloudflareを使い、公開までの流れを経験しました。</p></li>
+      </ol>
+    </section>
+    <section class="contact" id="contact">
+      <div class="sky" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="heading"><h2 lang="en">Contact<svg aria-hidden="true" class="icon "><use href="#spark"/></svg></h2><span>お問い合わせ</span></div>
+        <p>制作のご相談や、アプリを使ってみた感想は<br class="mobile-only">Xからお気軽にどうぞ。</p>
+        <a class="cta" href="https://x.com/lion1895_ma" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon "><use href="#x"/></svg>@lion1895_ma</a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wide"><a class="brand" href="#top"><svg aria-hidden="true" class="icon "><use href="#lion"/></svg><span>まーらいおん</span></a><small>© 2026 MA-LION</small><div class="social"><a href="https://www.youtube.com/channel/UCCS2DU565PEn5qqWYDY7l5w" target="_blank" rel="noopener noreferrer" aria-label="YouTube（新しいタブ）"><svg aria-hidden="true" class="icon social-youtube"><use href="#youtube"/></svg></a><a href="https://x.com/lion1895_ma" target="_blank" rel="noopener noreferrer" aria-label="X（新しいタブ）"><svg aria-hidden="true" class="icon social-x"><use href="#x"/></svg></a></div></div></footer>
+
+  <dialog aria-labelledby="detail-title">
+    <div class="detail-bar">
+      <h2 id="detail-title"></h2>
+      <button class="close circle" aria-label="閉じる" autofocus><svg aria-hidden="true" class="icon "><use href="#close"/></svg></button>
+    </div>
+    <section id="detail-bubble" data-name="吹き出しちゃう？" hidden>
+      <h3>公開版を入手する</h3>
+      <ul class="releases">
+        <li>
+          <a class="text-link" href="https://github.com/ma-lion084/ma-lion-bubble-downloads/releases/tag/v2.17.11" target="_blank" rel="noopener noreferrer" aria-label="標準版 v2.17.11 の配布ページをGitHubで開く（新しいタブ）">
+            <span>標準版 v2.17.11</span><span class="release-site">GitHub<svg class="icon" aria-hidden="true"><use href="#external"/></svg></span>
+          </a>
+          <p>手入力で使える通常版。macOS 12以降のIntel MacとAppleシリコン搭載Macに対応。</p>
+        </li>
+        <li>
+          <a class="text-link" href="https://github.com/ma-lion084/ma-lion-bubble-downloads/releases/tag/v2.20.19" target="_blank" rel="noopener noreferrer" aria-label="音声入力版 v2.20.19 の配布ページをGitHubで開く（新しいタブ）">
+            <span>音声入力版 v2.20.19</span><span class="release-site">GitHub<svg class="icon" aria-hidden="true"><use href="#external"/></svg></span>
+          </a>
+          <p>日本語の音声をMac内で文字に変換。初回設定と日々の準備を分け、接続が切れても下書きを保持します。Appleシリコン搭載Mac、macOS 26以降に対応。</p>
+        </li>
+      </ul>
+      <a class="text-link" href="https://fukidashichau.ma-sugasuga20.chatgpt.site/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon "><use href="#link"/></svg>紹介ページで試す</a>
+      <h3>アイコンから「今日の準備」へ</h3>
+      <p>検証中の<b>v2.20.22</b>では、アプリを開くと前回のOBSへの再接続を試みます。操作画面を閉じても、同じアイコンからもう一度開けます。</p>
+      <figure>
+        <div class="prep"><img src="images/bubble-2-20-22.png" alt="「今日の準備」でOBSの接続状態を確認し、自分の返事やコメントを準備する画面" loading="lazy" width="1280" height="720"></div>
+        <figcaption>開発中のv2.20.22の画面です。公開版とは一部異なります。</figcaption>
+      </figure>
+      <h3>吹き出しの動きと音</h3>
+      <figure>
+        <video controls playsinline preload="none" poster="images/work-fukidashichau-video.png" aria-label="基本動作の紹介動画、16秒">
+          <source src="media/fukidashichau-introduction.mp4" type="video/mp4">
+          <track kind="captions" srclang="ja" label="日本語" src="media/fukidashichau-introduction.vtt" default>
+          <a href="media/fukidashichau-introduction.mp4">動画を開く</a>
+        </video>
+        <figcaption>表示、効果音、自動で消えるまでの16秒。音声入力の実演は含みません。</figcaption>
+      </figure>
+      <details><summary>配信と録画でできること<svg aria-hidden="true" class="icon "><use href="#expand"/></svg></summary>
+        <ul>
+          <li>自分の返事と視聴者のコメントを個別に操作。YouTubeの自分の投稿は自動で表示し、視聴者のコメントは一覧から選んで名前付きで表示できます。取り置きや履歴にも対応。</li>
+          <li>手入力はYouTube連携なしで使えます。配信のコメントを読み込む場合は、視聴URLとAPIキーが必要です。</li>
+          <li>デザインは5種類、効果音は4種類。色、幅、文字サイズ、余白や表示時間を調整でき、返事ボタンを最大20件登録できます。</li>
+          <li>設定セットを保存・復元できます。OBSに自由に配置でき、追加設定でキャラクターの移動や回転、拡大縮小にも追従します。</li>
+          <li>録画に吹き出しを重ね、元の音声と合わせてフルHD、最大30fpsで書き出し。ブラウザに応じてMP4またはWebMを使用します。</li>
+          <li>Premiere Pro用に透過PNG、SRT字幕、配置メモを、PS5のShare Factory Studio用に透過PNGと配置メモを書き出せます。</li>
+        </ul>
+      </details>
+    </section>
+    <section id="detail-clinic" data-name="整骨院ホームページ" hidden>
+      <img src="images/work-seikotsuin.jpg" loading="lazy" width="2222" height="1706" alt="整骨院のサンプルサイトのトップ画面">
+    </section>
+    <section id="detail-score" data-name="ScoreDesk" hidden>
+      <div class="score detail-score"><span class="board"><img loading="lazy" src="images/scoredesk.png" alt="ScoreDeskで、すみれが2勝、さくらが1勝のガチエリアのスコアを表示"></span></div>
+      <h3>勝ったチームを選んで得点を更新</h3>
+      <p>チーム名と何勝先取にするかを決めて、試合ごとに勝者を記録します。チームの追加や削除、結果の保存は、OBSを起動していなくてもMacだけで行えます。</p>
+      <h3>v3.3.1で変わったこと</h3>
+      <p>更新した得点を背景が透明なPNGに書き出し、OBSのメディアソースに重ねます。表示用のブラウザやインターネット接続を使わずにスコアを表示できます。</p>
+      <p class="note">開発中のMacアプリ · v3.3.1（ビルド8）<br>macOS 13以降、AppleシリコンとIntel Macに対応。</p>
+    </section>
+    <section id="detail-story" data-name="認知行動療法シミュレーション" hidden>
+      <img src="images/story.png" loading="lazy" width="1440" height="1000" alt="少女とユニコーンの物語を使ったシミュレーションの試作画面">
+      <h3>物語を読んで、別の見方を探す</h3>
+      <p>主人公に起こった出来事を読み、浮かんだ考えや気持ちを整理します。まずは約5分のお試しから始めたり、30日間の物語に沿って少しずつ進めたりできます。</p>
+      <p class="note">ReactとNode.jsを使った学習用の試作です。診断や治療を目的としていません。</p>
+    </section>
+  </dialog>
+</body>
+</html>
