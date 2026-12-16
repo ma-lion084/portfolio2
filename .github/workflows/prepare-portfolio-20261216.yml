@@ -1,0 +1,44 @@
+name: Prepare MA-LION portfolio
+on:
+  push:
+    branches: [update-ma-lion-portfolio-20261216]
+    paths: ['.github/workflows/prepare-portfolio-20261216.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    if: github.repository == 'ma-lion084/portfolio2' && github.event.before == 'b8bfa7f5a3aa78a530beed2e77e2948fa0f084c7'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+      - name: Map uploaded files to the site root and verify each blob
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=d5c2150267428a054ec12f6d95f77f1fe64f6ad8
+          upload=b8bfa7f5a3aa78a530beed2e77e2948fa0f084c7
+          test "$(git rev-parse HEAD^)" = "$upload"
+          test "$(git rev-parse HEAD^^)" = "$base"
+          src="$upload:9:9portfolio2"
+          test "$(git ls-tree -r "$src" | wc -l)" -eq 36
+          git cat-file -e "$src/index.html"
+          git read-tree "$base"
+          git ls-tree -r "$src" | git update-index --add --index-info
+          tree=$(git write-tree)
+          count=0
+          while read -r mode kind oid path; do
+            test "$kind" = blob
+            test "$(git rev-parse "$tree:$path")" = "$oid"
+            count=$((count + 1))
+          done < <(git ls-tree -r "$src")
+          test "$count" -eq 36
+          git diff --exit-code --diff-filter=D "$base" "$tree"
+          git diff --stat "$base" "$tree"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          result=$(git commit-tree "$tree" -p "$base" -m "Update MA-LION portfolio with the flight scene, ScoreDesk and video")
+          echo "Verified $count files for $result"
+          git push origin "$result:refs/heads/portfolio-release-20261216"
